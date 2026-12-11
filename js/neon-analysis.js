@@ -736,6 +736,39 @@ const OrbitNeonAnalysis = (() => {
     const pace = mean(hybridDrive, .28);
     const paceBlev = mean(hybridDriveBlev, .28);
 
+    // 9b. Fly Neon D — ABSOLUTE + RELATIVE continuous speed curve (`paceD`):
+    //     - A song's speed ceiling reflects its REAL musical tempo & attack density (slow ballads stay calm, 120-175 BPM flies!).
+    //     - Master-volume invariant (scales by refRms, NEVER self-normalizes a quiet ballad's chorus to 1.0!).
+    //     - Zero binary peak-threshold cliff (continuous low/mid attack motion follows orchestral crescendos smoothly!).
+    const bandMotionRaw = zeros();
+    for (let i = 1; i < count; i++) {
+      const midVsHigh = (lowLevel[i] + midLevel[i]) / Math.max(1e-6, highLevel[i]);
+      const bodyMask = smooth((midVsHigh - .55) / 1.1);
+      const dLow = Math.max(0, lowLevel[i] - lowLevel[i - 1]);
+      const dMid = Math.max(0, midLevel[i] - midLevel[i - 1]);
+      bandMotionRaw[i] = audible[i] * bodyMask * (1.15 * dLow + .90 * dMid) / refRms;
+    }
+    const bandMotion = mean(bandMotionRaw, 1.10);
+    const hybridDriveD = zeros();
+    for (let i = 0; i < count; i++) {
+      const rate = bodyDensity[i] * FPS;
+      // Absolute rhythmic tempo (70 BPM ~ 0.40, 100 BPM ~ 0.62, 120 BPM ~ 0.80, 160-175 BPM ~ 0.98..1.00).
+      const beatAbs = clamp((rate - .15) / 2.75, 0, 1) ** .86;
+      // Absolute continuous low/mid attack flux (master-volume invariant via refRms, NOT self-normalized to song max!).
+      const motionAbs = clamp(bandMotion[i] / .30, 0, 1) ** .82;
+      // Continuous liveliness & spectral fullness (flat static pads stay calm; dense orchestral swells & choruses lift!).
+      const liveMove = clamp(1.10 * motionAbs + .85 * beatAbs + .65 * activity[i] + .65 * harmMotion[i], 0, 1);
+      const fullAbs = clamp((breadth[i] - .18) / .60, 0, 1) * (liveMove ** .70);
+      // True physical song velocity: rewards genuine fast beat OR dense continuous motion, without inflating slow ballads!
+      const peakDriver = Math.max(beatAbs, motionAbs);
+      const absBase = clamp(.38 * beatAbs + .24 * motionAbs + .14 * fullAbs + .26 * peakDriver, 0, .98);
+      // Symmetric within-song dynamic contrast: verses drop cleanly, choruses lift,
+      // slow ballads stay calm (~40-52), 70-96 BPM sits in rich middle (50-98), 120-175 BPM unlocks 104-113!
+      const relContour = (power[i] - .48) * .28 * (.25 + .75 * absBase);
+      hybridDriveD[i] = audible[i] * clamp(absBase + relContour, 0, 1);
+    }
+    const paceD = mean(hybridDriveD, .24);
+
     // 10. Big musical accents detector (truly major chorus impacts, big drops, dramatic hits -> 360° spin & visual flare!).
     const rmsPre = zeros();
     const preWin = Math.round(.65 * FPS);
@@ -788,9 +821,9 @@ const OrbitNeonAnalysis = (() => {
 
     progress(1);
     return {
-      version: 5,
+      version: 6,
       fps: FPS, bpm, meter: detectedMeter, beatConfidence,
-      energy, power, pulse, pace, paceBlev, phrase,
+      energy, power, pulse, pace, paceBlev, paceD, phrase,
       kick, snare, air,
       melody, melodySlow, melodySlowBlev, melodyMacro, melodyMotion, melodyPresence: presenceSmooth, harmFlux,
       beatPulse, barPulse, color, audible, accentCurve: accentSmooth,

@@ -7,7 +7,7 @@
   <meta name="description" content="A 3D music flight game. Load an audio file and ride the track built from your song.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23041017'/%3E%3Cellipse cx='20' cy='20' rx='15' ry='7' transform='rotate(-35 20 20)' fill='none' stroke='%2385f4e5' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23ffb786'/%3E%3C/svg%3E">
   <title>AudioTrash / Orbit</title>
-  <link rel="stylesheet" href="styles.css?v=0.19f">
+  <link rel="stylesheet" href="styles.css?v=0.19g">
 </head>
 <body>
   <div id="space" aria-hidden="true"></div>
@@ -15,7 +15,7 @@
   <header class="topbar">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="10" stroke="currentColor" opacity=".42"/><ellipse cx="17" cy="17" rx="15.5" ry="6.1" transform="rotate(-37 17 17)" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="2.6" fill="#ffb786"/></svg>
-      <span>AudioTrash</span><small>ORBIT</small><span class="version" title="Version 0.19f">V0.19f</span>
+      <span>AudioTrash</span><small>ORBIT</small><span class="version" title="Version 0.19g">V0.19g</span>
     </div>
     <span id="autoBadge" class="auto-badge" aria-hidden="true" hidden>AUTO</span>
     <div class="topbar-actions">
@@ -101,6 +101,7 @@
           <label class="setting-choice astra-choice"><input type="radio" name="mode" value="fly-astra" aria-label="Fly Astra"><span>Fly Astra</span></label>
           <label class="setting-choice neon-choice"><input type="radio" name="mode" value="fly-neon" aria-label="Fly Neon"><span>Fly Neon</span></label>
           <label class="setting-choice neon-choice"><input type="radio" name="mode" value="fly-neon-blev" aria-label="Neon Blev"><span>Neon Blev</span></label>
+          <label class="setting-choice neon-choice"><input type="radio" name="mode" value="fly-neon-d" aria-label="Fly Neon D"><span>Fly Neon D</span></label>
           <label class="setting-choice"><input type="radio" name="mode" value="fly-jump"><span>Fly Jump</span></label>
           <label class="setting-choice"><input type="radio" name="mode" value="custom"><span data-i18n="custom">Custom builder</span></label>
         </div>
@@ -201,45 +202,46 @@
   <div id="drop" hidden data-i18n="drop">Drop audio here</div>
   <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.webm,.opus" hidden>
 
-  <script defer src="vendor/three.min.js?v=0.19f"></script>
-  <script defer src="js/core.js?v=0.19f"></script>
-  <script defer src="js/i18n.js?v=0.19f"></script>
-  <script defer src="js/fullscreen.js?v=0.19f"></script>
-  <script defer src="js/builder.js?v=0.19f"></script>
-  <script defer src="js/settings.js?v=0.19f"></script>
-  <script defer src="js/pace.js?v=0.19f"></script>
-  <script defer src="js/astra-analysis.js?v=0.19f"></script>
-  <script defer src="js/neon-analysis.js?v=0.19f"></script>
-  <script defer src="js/music.js?v=0.19f"></script>
-  <script defer src="js/analysis-cache.js?v=0.19f"></script>
-  <script defer src="js/phrasing.js?v=0.19f"></script>
-  <script defer src="js/hills.js?v=0.19f"></script>
-  <script defer src="js/director.js?v=0.19f"></script>
-  <script defer src="js/fly-effects.js?v=0.19f"></script>
-  <script defer src="js/jump-plan.js?v=0.19f"></script>
-  <script defer src="js/jump.js?v=0.19f"></script>
-  <script defer src="js/route.js?v=0.19f"></script>
-  <script defer src="js/astra-route.js?v=0.19f"></script>
-  <script defer src="js/neon-route.js?v=0.19f"></script>
-  <script defer src="js/neon-blev-route.js?v=0.19f"></script>
-  <script defer src="js/custom-route.js?v=0.19f"></script>
-  <script defer src="js/palette.js?v=0.19f"></script>
-  <script defer src="js/astra-visual.js?v=0.19f"></script>
-  <script defer src="js/neon-visual.js?v=0.19f"></script>
-  <script defer src="js/fractals.js?v=0.19f"></script>
-  <script defer src="js/tunnel.js?v=0.19f"></script>
-  <script defer src="js/drone.js?v=0.19f"></script>
-  <script defer src="js/space.js?v=0.19f"></script>
-  <script defer src="js/visualizer.js?v=0.19f"></script>
-  <script defer src="js/notes.js?v=0.19f"></script>
-  <script defer src="js/trip.js?v=0.19f"></script>
-  <script defer src="js/comet.js?v=0.19f"></script>
-  <script defer src="js/flight.js?v=0.19f"></script>
-  <script defer src="js/records.js?v=0.19f"></script>
-  <script defer src="js/mouse.js?v=0.19f"></script>
-  <script defer src="js/metadata.js?v=0.19f"></script>
-  <script defer src="library/catalog.js?v=0.19f"></script>
-  <script defer src="js/settings-panel.js?v=0.19f"></script>
-  <script defer src="js/game.js?v=0.19f"></script>
+  <script defer src="vendor/three.min.js?v=0.19g"></script>
+  <script defer src="js/core.js?v=0.19g"></script>
+  <script defer src="js/i18n.js?v=0.19g"></script>
+  <script defer src="js/fullscreen.js?v=0.19g"></script>
+  <script defer src="js/builder.js?v=0.19g"></script>
+  <script defer src="js/settings.js?v=0.19g"></script>
+  <script defer src="js/pace.js?v=0.19g"></script>
+  <script defer src="js/astra-analysis.js?v=0.19g"></script>
+  <script defer src="js/neon-analysis.js?v=0.19g"></script>
+  <script defer src="js/music.js?v=0.19g"></script>
+  <script defer src="js/analysis-cache.js?v=0.19g"></script>
+  <script defer src="js/phrasing.js?v=0.19g"></script>
+  <script defer src="js/hills.js?v=0.19g"></script>
+  <script defer src="js/director.js?v=0.19g"></script>
+  <script defer src="js/fly-effects.js?v=0.19g"></script>
+  <script defer src="js/jump-plan.js?v=0.19g"></script>
+  <script defer src="js/jump.js?v=0.19g"></script>
+  <script defer src="js/route.js?v=0.19g"></script>
+  <script defer src="js/astra-route.js?v=0.19g"></script>
+  <script defer src="js/neon-route.js?v=0.19g"></script>
+  <script defer src="js/neon-blev-route.js?v=0.19g"></script>
+  <script defer src="js/neon-d-route.js?v=0.19g"></script>
+  <script defer src="js/custom-route.js?v=0.19g"></script>
+  <script defer src="js/palette.js?v=0.19g"></script>
+  <script defer src="js/astra-visual.js?v=0.19g"></script>
+  <script defer src="js/neon-visual.js?v=0.19g"></script>
+  <script defer src="js/fractals.js?v=0.19g"></script>
+  <script defer src="js/tunnel.js?v=0.19g"></script>
+  <script defer src="js/drone.js?v=0.19g"></script>
+  <script defer src="js/space.js?v=0.19g"></script>
+  <script defer src="js/visualizer.js?v=0.19g"></script>
+  <script defer src="js/notes.js?v=0.19g"></script>
+  <script defer src="js/trip.js?v=0.19g"></script>
+  <script defer src="js/comet.js?v=0.19g"></script>
+  <script defer src="js/flight.js?v=0.19g"></script>
+  <script defer src="js/records.js?v=0.19g"></script>
+  <script defer src="js/mouse.js?v=0.19g"></script>
+  <script defer src="js/metadata.js?v=0.19g"></script>
+  <script defer src="library/catalog.js?v=0.19g"></script>
+  <script defer src="js/settings-panel.js?v=0.19g"></script>
+  <script defer src="js/game.js?v=0.19g"></script>
 </body>
 </html>

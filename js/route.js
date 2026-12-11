@@ -56,6 +56,7 @@ const OrbitRoute = (() => {
       if (!preview && settings.mode === 'fly-astra') return OrbitAstraRoute.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-neon') return OrbitNeonRoute.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-neon-blev') return OrbitNeonBlevRoute.create(features, duration, seed, settings);
+      if (!preview && settings.mode === 'fly-neon-d') return OrbitNeonDRoute.create(features, duration, seed, settings);
       this.tuning = tuning;
       const momentum = !preview && settings.mode === 'fast-slow-test' ? features.momentum : null;
       const drive = momentum ? features.drive.map((value, i) => value * mix(.32, 1, momentum[i])) : features.drive;

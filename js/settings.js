@@ -14,12 +14,13 @@ const OrbitSettings = (() => {
     'fly-astra': 'Fly Astra',
     'fly-neon': 'Fly Neon',
     'fly-neon-blev': 'Neon Blev',
+    'fly-neon-d': 'Fly Neon D',
     'fly-jump': 'Fly Jump',
     custom: 'Custom'
   };
   const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', main: 'Основная' };
   const descriptions = { main: 'modeMain', 'fast-turn': 'modeFastTurn', 'fast-slow-test': 'modeFastSlow',
-    'fly-test-v1': 'modeTest', 'fly-s': 'modeS', 'fly-astra': 'modeAstra', 'fly-neon': 'modeNeon', 'fly-neon-blev': 'modeNeonBlev', 'fly-jump': 'modeJump', custom: 'modeCustom' };
+    'fly-test-v1': 'modeTest', 'fly-s': 'modeS', 'fly-astra': 'modeAstra', 'fly-neon': 'modeNeon', 'fly-neon-blev': 'modeNeonBlev', 'fly-neon-d': 'modeNeonD', 'fly-jump': 'modeJump', custom: 'modeCustom' };
   const description = mode => OrbitI18n.t(descriptions[mode] ?? 'modeTest');
 
   function normalize(value) {

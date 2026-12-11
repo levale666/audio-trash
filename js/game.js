@@ -257,7 +257,7 @@
   }
 
   const needsAstra = value => value.mode === 'fly-astra' || value.mode === 'custom' && OrbitBuilder.needsAstra(value.custom);
-  const needsNeon = value => value.mode === 'fly-neon' || value.mode === 'fly-neon-blev';
+  const needsNeon = value => value.mode === 'fly-neon' || value.mode === 'fly-neon-blev' || value.mode === 'fly-neon-d';
   const progressHint = value => hint(t('progress', { value: Math.round(value * 100) }));
   async function startRun() {
     if (preparing) return;
@@ -271,7 +271,7 @@
         void OrbitAnalysisCache.put(song.hash, song.features);
         song.route = null;
       }
-      if (needsNeon(settings) && song.features.neon?.version !== 5) {
+      if (needsNeon(settings) && song.features.neon?.version !== 6) {
         hint(t('analysisNeon'));
         const additional = await analyzeAudio(await analysisInput(decoded), progressHint, { onlyNeon: true, neon: true });
         song.features = { ...song.features, ...additional };

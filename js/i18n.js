@@ -26,6 +26,7 @@ const OrbitI18n = (() => {
     modeAstra: ['A separate rhythm and melody analysis, with its own tube architecture.', 'Отдельный анализ ритма и мелодии со своей архитектурой трубы.'],
     modeNeon: ['Beat-grid turns, separated melody contour and chorus lifts in a neon tube.', 'Повороты в такт, отделённый контур мелодии и взлёты припевов в неоновом тоннеле.'],
     modeNeonBlev: ['Frozen V0.19c Neon baseline: dense rhythmic bumps, continuous speed and 360° accent spins.', 'Зафиксированный вариант Neon V0.19c: плотные ритмичные кочки, непрерывная скорость и прокручивания на акцентах.'],
+    modeNeonD: ['Absolute-tempo speed, wide 3D tunnel curves, speed-scaled bumps/hills/glide and contrastive 360° accent spins.', 'Честная скорость от темпа песни, широкие 3D-виражи трубы, три зоны рельефа (кочки / горки / парение) и контрастное вращение на акцентах.'],
     modeJump: ['Fly Test v 1 with opposite-wall transfers on suitable original sections.', 'Fly Test v 1 с переносами на противоположную стенку на подходящих исходных участках.'],
     modeCustom: ['Combine existing musical reactions and adjust their parameters.', 'Совмещайте существующие музыкальные реакции и настраивайте их параметры.'],
     legacyRules: ['Rules before 0.18', 'Правила до 0.18'],
