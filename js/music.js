@@ -2,7 +2,7 @@ const OrbitMusic = (() => {
   'use strict';
 
   // The worker source is self-contained so the game can also start from a local file.
-  function analysisWorker(measureMomentum, analyzeAstra, analyzeNeon) {
+  function analysisWorker(measureMomentum, analyzeAstra, analyzeNeon, analyzeV2) {
     'use strict';
 
     const SAMPLE_RATE = 12000;
@@ -441,6 +441,13 @@ const OrbitMusic = (() => {
     self.onmessage = ({ data }) => {
       try {
         const request = data.samples ? data : { samples: data };
+        if (request.v2) {
+          const result = request.onlyV2 ? {} : analyze(request.samples);
+          result.astraV2 = analyzeV2(request.samples, progress => self.postMessage({ progress: .5 + .5 * progress }));
+          const data = [...Object.values(result), ...Object.values(result.astraV2), result.sectionTimbre?.frames];
+          self.postMessage({ result }, [...new Set(data.filter(ArrayBuffer.isView).map(v => v.buffer))]);
+          return;
+        }
         const result = request.onlyAstra || request.onlyNeon ? {} : analyze(request.samples);
         if (request.astra !== false && !request.onlyNeon) result.astra = analyzeAstra(request.samples, progress => self.postMessage({ progress: .5 + .5 * progress }));
         if (request.neon === true && analyzeNeon) result.neon = analyzeNeon(request.samples, progress => self.postMessage({ progress: .5 + .5 * progress }));
@@ -464,7 +471,7 @@ const OrbitMusic = (() => {
   }
 
   function analyzeAudio(buffer, onProgress = () => {}, options = {}) {
-    const script = `(${analysisWorker})(${OrbitPace.measureMomentum}, ${OrbitAstraAnalysis.analyze}, ${OrbitNeonAnalysis.analyze});`;
+    const script = `(${analysisWorker})(${OrbitPace.measureMomentum}, ${OrbitAstraAnalysis.analyze}, ${OrbitNeonAnalysis.analyze}, ${options.v2 ? analyzeAstraV2 : null});`;
     const url = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
     return new Promise((resolve, reject) => {
       let worker;
@@ -479,8 +486,8 @@ const OrbitMusic = (() => {
       const cleanup = () => { worker.terminate(); URL.revokeObjectURL(url); };
       worker.onmessage = ({ data }) => {
         if (data.progress !== undefined) {
-          onProgress(options.onlyAstra || options.onlyNeon ? Math.max(0, 2 * data.progress - 1)
-            : options.astra === false && !options.neon ? Math.min(1, 2 * data.progress) : data.progress);
+          onProgress(options.onlyAstra || options.onlyNeon || options.onlyV2 ? Math.max(0, 2 * data.progress - 1)
+            : options.astra === false && !options.neon && !options.v2 ? Math.min(1, 2 * data.progress) : data.progress);
           return;
         }
         cleanup();
@@ -489,6 +496,7 @@ const OrbitMusic = (() => {
       };
       worker.onerror = () => { cleanup(); fail(); };
       worker.postMessage({ samples: buffer, astra: options.astra !== false, onlyAstra: options.onlyAstra === true,
+        v2: options.v2 === true, onlyV2: options.onlyV2 === true,
         neon: options.neon === true, onlyNeon: options.onlyNeon === true }, [buffer.buffer]);
     });
   }

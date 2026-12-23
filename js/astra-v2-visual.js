@@ -5,8 +5,10 @@ const OrbitAstraV2Visual = (() => {
 
   function material() {
     const shader = OrbitNeonVisual.material();
+    shader.uniforms.flow = { value: 0 };
     shader.fragmentShader = `
       uniform float pulse;
+      uniform float flow;
       uniform float playhead;
       uniform float motion;
       uniform float brightness;
@@ -34,10 +36,13 @@ const OrbitAstraV2Visual = (() => {
         float dt = beat.x - playhead;
         float near = exp(-abs(dt) * 4.6) * motion;
         float local = pulse * exp(-abs(dt - .115) * 4.1);
-        float bass = clamp(sound.x, 0.0, 1.0);
-        float drum = clamp(sound.y, 0.0, 1.0);
-        float note = clamp(beat.y, 0.0, 1.0);
-        float change = clamp(beat.z, 0.0, 1.0);
+        // At a glide, the visible tunnel can contain many seconds of future
+        // music. Keep distant drums dim until their own phrase approaches.
+        float arrival = 1.0 - .90 * smoothstep(1.0, 3.2, dt);
+        float bass = arrival * clamp(sound.x, 0.0, 1.0);
+        float drum = arrival * clamp(sound.y, 0.0, 1.0);
+        float note = arrival * clamp(beat.y, 0.0, 1.0);
+        float change = arrival * clamp(beat.z, 0.0, 1.0);
         float tone = smoothstep(.06, .94, .30 + .40 * beat.w + .43 * sound.w);
         vec3 ice = vec3(.10, .87, 1.0);
         vec3 violet = vec3(.64, .26, 1.0);
@@ -55,7 +60,7 @@ const OrbitAstraV2Visual = (() => {
         float thread = line(panel.x * 6.0 + .24 * sound.w + .23, .008);
         float runner = line(column + .21, .037) * line(bay * .5 + .5 * column, .115);
         vec3 color = vec3(.004, .009, .027) + tint * (.019 + .025 * face);
-        color += tint * (.24 * rail + .58 * spine + .28 * tie + .34 * runner);
+        color += tint * (.24 * rail + .58 * spine + (.29 + .71 * flow) * (.28 * tie + .34 * runner));
         color += mix(ice, tint, .65) * .11 * line(panel.x * 6.0 + .041, .003);
         color += mix(violet, ice, tone) * thread * (.41 + .50 * note + .37 * sound.z);
         color += ice * sound.z * runner * .53;
@@ -83,7 +88,7 @@ const OrbitAstraV2Visual = (() => {
         float strike = max(hit, max(.72 * note, change));
         vec3 pavement = path * (.123 + .046 * face + .064 * local);
         color = mix(color, .20 * color + pavement, lane);
-        color += path * (.93 * border + .23 * halo + lane * (.15 * guide + .22 * strike * strike));
+        color += path * (.93 * border + .23 * halo + lane * ((.045 + .105 * flow) * guide + .24 * strike * strike));
         color += lane * (.28 * core * ring + .32 * change * change * gold);
         color += mix(path, vec3(1.0, .93, .84), .68) * lane
           * (.31 * stripe * line(bay, .24) + (.18 + .38 * near) * strike * strike * guide + .43 * border * local);

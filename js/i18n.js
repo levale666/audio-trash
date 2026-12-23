@@ -27,7 +27,7 @@ const OrbitI18n = (() => {
     modeTestNeon: ['Fly Test 1 with the pulsing tunnel and track colors of Fly Neon.', 'Трасса Fly Test 1 с мерцающим тоннелем и цветами полосы из Fly Neon.'],
     modeS: ['Musical flight with spiral fractals and mandalas.', 'Музыкальный полёт со спиральными фракталами и мандалами.'],
     modeAstra: ['A separate rhythm and melody analysis, with its own tube architecture.', 'Отдельный анализ ритма и мелодии со своей архитектурой трубы.'],
-    modeAstraV2: ['Ride the melody up and down. Drum hits shape the track, and changes of phrase send you into sweeping turns.', 'Мелодия ведёт вверх и вниз, ударные создают рельеф, а на смене фраз полоса закручивается в вираж.'],
+    modeAstraV2: ['Glide with the melody. Feel each drum hit under the ship, then pick up speed and roll as the rhythm builds.', 'Мелодия ведёт трассу вверх и вниз. Отдельные удары ощущаются под кораблём. Когда ритм набирает силу, полёт ускоряется и полоса закручивается.'],
     modeNeon: ['Beat-grid turns, separated melody contour and chorus lifts in a neon tube.', 'Повороты в такт, отделённый контур мелодии и взлёты припевов в неоновом тоннеле.'],
     modeNeonBlev: ['Frozen V0.19c Neon baseline: dense rhythmic bumps, continuous speed and 360° accent spins.', 'Зафиксированный вариант Neon V0.19c: плотные ритмичные кочки, непрерывная скорость и прокручивания на акцентах.'],
     modeNeonD: ['Absolute-tempo speed, wide 3D tunnel curves, speed-scaled bumps/hills/glide and contrastive 360° accent spins.', 'Честная скорость от темпа песни, широкие 3D-виражи трубы, три зоны рельефа (кочки / горки / парение) и контрастное вращение на акцентах.'],

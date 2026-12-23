@@ -257,7 +257,7 @@
   }
 
   const needsAstra = value => value.mode === 'fly-astra' || value.mode === 'custom' && OrbitBuilder.needsAstra(value.custom);
-  const needsNeon = ({ mode }) => ['fly-neon', 'fly-test-v1-neon', 'fly-neon-blev', 'fly-neon-d', 'fly-astra-v2'].includes(mode);
+  const needsNeon = ({ mode }) => ['fly-neon', 'fly-test-v1-neon', 'fly-neon-blev', 'fly-neon-d'].includes(mode);
   const progressHint = value => hint(t('progress', { value: Math.round(value * 100) }));
   async function startRun() {
     if (preparing) return;
@@ -271,9 +271,11 @@
         void OrbitAnalysisCache.put(song.hash, song.features);
         song.route = null;
       }
-      if (needsNeon(settings) && song.features.neon?.version !== 6) {
-        hint(t(settings.mode === 'fly-astra-v2' ? 'analysisAstraV2' : 'analysisNeon'));
-        const additional = await analyzeAudio(await analysisInput(decoded), progressHint, { onlyNeon: true, neon: true });
+      const v2 = settings.mode === 'fly-astra-v2';
+      if (v2 ? song.features.astraV2?.version !== 1 : needsNeon(settings) && song.features.neon?.version !== 6) {
+        hint(t(v2 ? 'analysisAstraV2' : 'analysisNeon'));
+        const options = v2 ? { v2: true, onlyV2: true } : { onlyNeon: true, neon: true };
+        const additional = await analyzeAudio(await analysisInput(decoded), progressHint, options);
         song.features = { ...song.features, ...additional };
         void OrbitAnalysisCache.put(song.hash, song.features);
         song.route = null;
@@ -454,7 +456,8 @@
       let features = await OrbitAnalysisCache.get(hash);
       if (!features) {
         hint(t('analysis'));
-        features = await analyzeAudio(await analysisInput(buffer), progressHint, { astra: needsAstra(settings), neon: needsNeon(settings) });
+        features = await analyzeAudio(await analysisInput(buffer), progressHint, { astra: needsAstra(settings), neon: needsNeon(settings),
+          v2: settings.mode === 'fly-astra-v2' });
         void OrbitAnalysisCache.put(hash, features);
       }
       decoded = buffer;
