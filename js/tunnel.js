@@ -198,7 +198,7 @@ const OrbitTunnel = (() => {
     geometry.setAttribute('roadVisibility', new THREE.Float32BufferAttribute(visibility, 1));
     if (ornaments) geometry.setAttribute('mandala', new THREE.Float32BufferAttribute(ornaments, 1));
     if (route.astra) OrbitAstraVisual.decorate(geometry, route, start, RINGS_PER_CHUNK, RING, SIDES);
-    if (route.neon) OrbitNeonVisual.decorate(geometry, route, start, RINGS_PER_CHUNK, RING, SIDES);
+    if (route.neonAt) OrbitNeonVisual.decorate(geometry, route, start, RINGS_PER_CHUNK, RING, SIDES);
     const tube = new THREE.Mesh(geometry, material);
     tube.renderOrder = 1;
     return tube;

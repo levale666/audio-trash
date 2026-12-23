@@ -50,17 +50,28 @@ body.flying #shade { opacity: 0; }
 }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-size: 18px; font-weight: 750; letter-spacing: -.04em; white-space: nowrap; }
 .brand-mark { width: 31px; height: 31px; color: var(--mint); }
-.brand small { margin-left: 11px; padding-left: 13px; border-left: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); letter-spacing: .16em; }
 .version { border: 1px solid #85f4e54a; border-radius: 4px; padding: 3px 6px; color: var(--mint); background: #071820bd; font: 10px var(--mono); letter-spacing: .06em; }
 .telemetry { display: flex; align-items: center; gap: 11px; font: 10px var(--mono); letter-spacing: .14em; white-space: nowrap; color: var(--muted); }
 .telemetry::before { content: ''; width: 6px; height: 6px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 12px var(--mint); }
 .landing { left: var(--gutter); top: 49%; transform: translateY(-45%); width: min(640px, calc(100vw - 2 * var(--gutter))); }
 .eyebrow { margin: 0 0 22px; display: flex; align-items: center; gap: 12px; font: 11px var(--mono); color: var(--amber); letter-spacing: .19em; }
 .eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
-h1 { margin: 0; font-size: clamp(58px, 7.15vw, 126px); line-height: .91; font-weight: 800; letter-spacing: -.082em; }
+h1 { margin: 0; font-size: clamp(58px, min(7.15vw, 11vh), 100px); line-height: .91; font-weight: 800; letter-spacing: -.082em; }
 h1 span { display: block; color: var(--mint); }
 .intro { max-width: 390px; margin: 24px 0 30px; font-size: 16px; line-height: 1.6; color: #b4cbd0; }
-.actions { display: flex; gap: 17px; align-items: center; flex-wrap: wrap; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.actions :is(#libraryButton, #pick) { width: 196px; padding-inline: 10px; }
+#settingsButton { border-color: #85f4e581; background: #0e2933ee; }
+#settingsButton svg { color: var(--mint); }
+#settingsButton:hover { border-color: var(--mint); background: #18424b; }
+@media (max-width: 710px) {
+  .actions { max-width: 412px; }
+  .actions :is(#libraryButton, #pick) { flex: 1 0 180px; }
+  .actions #replay { width: 100%; }
+}
+@media (max-width: 460px) {
+  .actions :is(#libraryButton, #pick) { flex-basis: 100%; }
+}
 .primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 54px; padding: 0 19px; border: 0; border-radius: 5px;
@@ -69,7 +80,6 @@ h1 span { display: block; color: var(--mint); }
 }
 .primary:hover { background: #b1fff3; box-shadow: 0 0 26px #70f2e533; }
 .primary:disabled { opacity: .65; }
-.primary .arrow { margin-left: 10px; }
 .primary.secondary { color: var(--ink); background: #101d2adb; border: 1px solid #9ab8cb64; }
 .primary.secondary:hover { border-color: var(--mint); background: #182d36; box-shadow: none; }
 .records-link { min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--muted); font-size: 13px; }
@@ -177,7 +187,6 @@ kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; 
   .topbar { height: 45px; }
   .telemetry { font-size: 9px; letter-spacing: .05em; }
   .brand { font-size: 16px; gap: 7px; }
-  .brand small { margin-left: 5px; padding-left: 8px; font-size: 9px; }
   .brand-mark { width: 25px; height: 25px; }
   .landing { top: 53%; }
   h1 { font-size: clamp(50px, 12vw, 78px); }
@@ -187,7 +196,6 @@ kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; 
   .spec { font-size: 9px; }
 }
 @media (max-width: 550px) {
-  .autopilot-active .brand small { display: none; }
   .autopilot-active .telemetry { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .auto-badge { font-size: 24px; letter-spacing: .10em; }
 }
@@ -197,7 +205,6 @@ kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; 
   .autopilot-active .version { font-size: 8px; padding: 2px 3px; }
 }
 @media (max-width: 420px) {
-  .brand small { display: none; }
   .topbar-actions { gap: 7px; }
   .exit-run span { display: none; }
   .actions { gap: 9px; }
@@ -226,18 +233,17 @@ kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; 
   .flight { bottom: 7px; }
   #touch { bottom: 50px; }
 }
-@media (max-width: 460px) and (max-height: 760px) {
+@media (max-width: 710px) and (max-height: 760px), (min-height: 546px) and (max-height: 660px) {
   .landing {
-    top: calc(max(22px, env(safe-area-inset-top)) + 50px);
-    bottom: calc(max(23px, env(safe-area-inset-bottom)) + 55px);
-    transform: none; padding: 5px 4px; overflow: auto; scrollbar-width: thin;
+    top: 50%; transform: translateY(-50%); max-height: calc(100dvh - 166px);
+    padding-block: 6px; overflow: auto; scrollbar-width: thin;
   }
-  .landing h1 { font-size: clamp(42px, 11.7vw, 60px); }
+  .landing h1 { font-size: clamp(40px, 11.7vw, 60px); }
   .landing .intro { margin: 12px 0 16px; }
   .run-settings { margin-top: 10px; }
 }
 @media (max-height: 455px) {
-  .landing { top: 55px; bottom: 45px; transform: none; padding: 5px 6px; overflow: auto; scrollbar-width: thin; }
+  .landing { top: 55px; bottom: 45px; max-height: none; transform: none; padding: 5px 6px; overflow: auto; scrollbar-width: thin; }
   .run-settings { margin-top: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -266,6 +272,16 @@ kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; 
 #modeSettings { width: 100%; margin-top: 18px; }
 #modeSettings legend { float: none; width: auto; margin-bottom: 8px; padding: 0; font-size: 13px; }
 #modeSettings .setting-choice span { min-height: 40px; font-size: 14px; padding: 8px 10px; }
+#modeSettings .main-modes { gap: 8px; }
+#modeSettings .main-modes span { min-height: 46px; font-weight: 650; padding-inline: 18px; }
+#modeSettings .main-modes input:checked + span { color: #05201f; background: var(--mint); }
+#modeSettings .experimental-modes { margin-top: 12px; }
+#modeSettings .experimental-modes legend { font-size: 12px; }
+#modeSettings .experimental-modes span { min-height: 36px; font-size: 13px; }
+@media (max-width: 520px) {
+  #modeSettings .main-modes { gap: 4px; }
+  #modeSettings .main-modes span { padding-inline: 7px; font-size: 13px; }
+}
 #modeSettings .ride-options { gap: 12px 24px; margin: 14px 0; }
 #modeSettings .ride-option { font-size: 14px; }
 #modeSettings .trip-control { margin-left: 0; font-size: 14px; }

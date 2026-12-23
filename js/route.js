@@ -66,7 +66,8 @@ const OrbitRoute = (() => {
       this.settings = settings;
       this.openRide = !preview && settings.openRide === true;
       this.flyS = !preview && settings.mode === 'fly-s';
-      this.director = this.flyS || (!preview && settings.mode === 'fly-test-v1')
+      const testNeon = !preview && settings.mode === 'fly-test-v1-neon';
+      this.director = this.flyS || testNeon || (!preview && settings.mode === 'fly-test-v1')
         ? OrbitDirector.plan(features, duration, seed) : null;
       if (tuning) this.director = tuning.director;
       this.distances = new Float64Array(features.energy.length);
@@ -94,6 +95,24 @@ const OrbitRoute = (() => {
         ? [{ start: 32, fullStart: 40, fullEnd: 62, end: 72, coverage: .27 },
           { start: 118, fullStart: 126, fullEnd: 141, end: 149, coverage: .36 }]
         : tuning && tuning.openingSource !== 'main' ? [] : OrbitPhrasing.planOpenings(this, random, RING, tuning);
+      if (testNeon) OrbitNeonRoute.attachVisuals(this, features.neon);
+    }
+
+    timeAt(distance) {
+      const { distances, speeds, features: { fps } } = this;
+      const count = distances.length;
+      if (distance <= 0) return distance / speeds[0];
+      if (distance >= distances[count - 1]) {
+        return (count - 1) / fps + (distance - distances[count - 1]) / speeds[count - 1];
+      }
+      let left = 0;
+      let right = count - 1;
+      while (right - left > 1) {
+        const mid = (left + right) >>> 1;
+        if (distances[mid] <= distance) left = mid;
+        else right = mid;
+      }
+      return (left + (distance - distances[left]) / (distances[right] - distances[left])) / fps;
     }
 
     distanceAt(time) {

@@ -7,6 +7,36 @@ const OrbitNeonRoute = (() => {
   const FIELDS = 11;
   const ease = v => { const x = clamp(v, 0, 1); return x * x * (3 - 2 * x); };
 
+  // A visual-only route can sample Neon at musical time while keeping its own speed and camera.
+  function attachVisuals(route, n) {
+    if (!n) throw new Error(OrbitI18n.t('neonError'));
+    const melodySlow = n.melodySlow ?? n.melody;
+    const melodyMacro = n.melodyMacro ?? melodySlow;
+    const accentCurve = n.accentCurve ?? n.barPulse;
+    route.neonAt = (time, out = {}) => {
+      const frame = clamp(time * n.fps, 0, n.energy.length - 1);
+      out.energy = frameValue(n.energy, frame);
+      out.pace = frameValue(n.pace, frame);
+      out.phrase = frameValue(n.phrase, frame);
+      out.kick = frameValue(n.kick, frame);
+      out.snare = frameValue(n.snare, frame);
+      out.air = frameValue(n.air, frame);
+      out.melody = frameValue(n.melody, frame);
+      out.melodySlow = frameValue(melodySlow, frame);
+      out.melodyMacro = frameValue(melodyMacro, frame);
+      out.melodyMotion = frameValue(n.melodyMotion, frame);
+      out.melodyPresence = frameValue(n.melodyPresence, frame);
+      out.harmFlux = frameValue(n.harmFlux, frame);
+      out.beatPulse = frameValue(n.beatPulse, frame);
+      out.barPulse = frameValue(n.barPulse, frame);
+      out.accent = frameValue(accentCurve, frame);
+      out.color = frameValue(n.color, frame);
+      out.audible = frameValue(n.audible, frame);
+      out.speed = frameValue(route.speeds, clamp(time * route.features.fps, 0, route.speeds.length - 1));
+      return out;
+    };
+  }
+
   function create(legacy, duration, seed, settings) {
     const n = legacy.neon;
     if (!n) throw new Error(OrbitI18n.t('neonError'));
@@ -55,47 +85,9 @@ const OrbitNeonRoute = (() => {
       if (i) distances[i] = distances[i - 1] + (speeds[i - 1] + speed) / (2 * fps);
     }
 
-    route.timeAt = distance => {
-      if (distance <= 0) return distance / speeds[0];
-      if (distance >= distances[count - 1]) {
-        return (count - 1) / fps + (distance - distances[count - 1]) / speeds[count - 1];
-      }
-      let left = 0;
-      let right = count - 1;
-      while (right - left > 1) {
-        const mid = (left + right) >>> 1;
-        if (distances[mid] <= distance) left = mid;
-        else right = mid;
-      }
-      return (left + (distance - distances[left]) / (distances[right] - distances[left])) / fps;
-    };
-
+    attachVisuals(route, n);
     const melodySlow = n.melodySlow ?? n.melody;
     const melodyMacro = n.melodyMacro ?? melodySlow;
-    const accentCurve = n.accentCurve ?? n.barPulse;
-    route.neonAt = (time, out = {}) => {
-      const frame = clamp(time * fps, 0, count - 1);
-      out.energy = frameValue(n.energy, frame);
-      out.pace = frameValue(n.pace, frame);
-      out.phrase = frameValue(n.phrase, frame);
-      out.kick = frameValue(n.kick, frame);
-      out.snare = frameValue(n.snare, frame);
-      out.air = frameValue(n.air, frame);
-      out.melody = frameValue(n.melody, frame);
-      out.melodySlow = frameValue(melodySlow, frame);
-      out.melodyMacro = frameValue(melodyMacro, frame);
-      out.melodyMotion = frameValue(n.melodyMotion, frame);
-      out.melodyPresence = frameValue(n.melodyPresence, frame);
-      out.harmFlux = frameValue(n.harmFlux, frame);
-      out.beatPulse = frameValue(n.beatPulse, frame);
-      out.barPulse = frameValue(n.barPulse, frame);
-      out.accent = frameValue(accentCurve, frame);
-      out.color = frameValue(n.color, frame);
-      out.audible = frameValue(n.audible, frame);
-      out.speed = frameValue(speeds, frame);
-      return out;
-    };
-
     const robustScale = (row, floor) => {
       const abs = new Float32Array(row.length);
       for (let i = 0; i < row.length; i++) abs[i] = Math.abs(row[i]);
@@ -488,5 +480,5 @@ const OrbitNeonRoute = (() => {
     return route;
   }
 
-  return { create };
+  return { create, attachVisuals };
 })();

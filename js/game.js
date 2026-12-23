@@ -94,7 +94,7 @@
     $('pause').disabled = graphicsLost;
     $('settingsButton').disabled = busy;
     $('pickLabel').textContent = t(busy ? 'analysing' : finished ? 'upload' : 'choose');
-    $('pick').classList.toggle('secondary', finished || (mode === 'idle' && Boolean(song)));
+    for (const id of ['libraryButton', 'pick']) $(id).classList.toggle('secondary', Boolean(song));
     $('replay').hidden = busy || !song || flying;
     $('state').textContent = {
       idle: t('idle'), loading: t('loading'),
@@ -257,7 +257,7 @@
   }
 
   const needsAstra = value => value.mode === 'fly-astra' || value.mode === 'custom' && OrbitBuilder.needsAstra(value.custom);
-  const needsNeon = value => value.mode === 'fly-neon' || value.mode === 'fly-neon-blev' || value.mode === 'fly-neon-d';
+  const needsNeon = ({ mode }) => ['fly-neon', 'fly-test-v1-neon', 'fly-neon-blev', 'fly-neon-d'].includes(mode);
   const progressHint = value => hint(t('progress', { value: Math.round(value * 100) }));
   async function startRun() {
     if (preparing) return;

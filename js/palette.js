@@ -41,7 +41,7 @@ const OrbitPalette = (() => {
     u.tubeCycle.value = settings.shimmerTube ? 1 : 0;
     u.jumpTrack.value = route.jump ? 1 : 0;
     if (settings.shimmerPath) cycle(road, time * (.36 + .64 * motion) / 19, u.pathColor.value);
-    else if (route.neon) u.pathColor.value.set(1, .28, .58);
+    else if (route.neonAt) u.pathColor.value.set(1, .28, .58);
     else if (route.astra) u.pathColor.value.set(1,.33,.51);
     else u.pathColor.value.set(.96,.45,.57);
     if (settings.shimmerTube) cycle(tube, time * (.36 + .64 * motion) / 24, u.architectureColor.value);

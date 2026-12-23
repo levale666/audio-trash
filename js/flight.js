@@ -73,7 +73,7 @@ const OrbitFlight = (() => {
         route = next;
         patternAt = next.flyS ? OrbitFractals.sequence(next) : null;
       }
-      rideMaterial = next.neon ? (neonMaterial ??= OrbitNeonVisual.material())
+      rideMaterial = next.neonAt ? (neonMaterial ??= OrbitNeonVisual.material())
         : next.astra ? (astraMaterial ??= OrbitAstraVisual.material())
         : next.flyS ? (fractalMaterial ??= makeFractalMaterial()) : tubeMaterial;
       rideMaterial.uniforms.patternScale.value = next.custom?.patternScale ?? 1;
@@ -150,7 +150,7 @@ const OrbitFlight = (() => {
       const cameraMotion = motion * (route.custom?.cameraMotion ?? 1);
       rideMaterial.uniforms.pulse.value = motion * (route.flyS ? softBeat : beat) * (route.custom?.pulseGain ?? 1);
       if (route.flyS) shadeFractals(frame.effect, motion);
-      if (timed) {
+      if (astra || route.neonAt) {
         rideMaterial.uniforms.playhead.value = time;
         rideMaterial.uniforms.motion.value = motion;
       }

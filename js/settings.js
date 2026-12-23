@@ -2,14 +2,15 @@ const OrbitSettings = (() => {
   'use strict';
 
   const KEY = 'audio-trash.settings.v1';
-  const defaults = Object.freeze({ mode: 'fly-test-v1', difficulty: 'main', openRide: false, autopilot: false, turnHints: false, tripLevel: 0,
+  const defaults = Object.freeze({ mode: 'fly-neon', difficulty: 'main', openRide: false, autopilot: false, turnHints: false, tripLevel: 0,
     language: 'en', mouseSensitivity: 7, shimmerPath: false, shimmerTube: false, comet: false, cometModel: 'thermal', custom: OrbitBuilder.preset() });
   const fixedWidths = Object.freeze({ easy: 1 / 3, medium: 2 / 9 });
   const modeLabels = {
     main: 'Free Fly Main',
     'fast-turn': 'Free Fly Fast Turn',
     'fast-slow-test': 'Fly Fast&Slow Test',
-    'fly-test-v1': 'Fly Test v 1',
+    'fly-test-v1': 'Fly Test 1',
+    'fly-test-v1-neon': 'Fly Test 1+N',
     'fly-s': 'Fly S',
     'fly-astra': 'Fly Astra',
     'fly-neon': 'Fly Neon',
@@ -20,7 +21,7 @@ const OrbitSettings = (() => {
   };
   const difficultyLabels = { easy: 'Лёгкий', medium: 'Средний', main: 'Основная' };
   const descriptions = { main: 'modeMain', 'fast-turn': 'modeFastTurn', 'fast-slow-test': 'modeFastSlow',
-    'fly-test-v1': 'modeTest', 'fly-s': 'modeS', 'fly-astra': 'modeAstra', 'fly-neon': 'modeNeon', 'fly-neon-blev': 'modeNeonBlev', 'fly-neon-d': 'modeNeonD', 'fly-jump': 'modeJump', custom: 'modeCustom' };
+    'fly-test-v1': 'modeTest', 'fly-test-v1-neon': 'modeTestNeon', 'fly-s': 'modeS', 'fly-astra': 'modeAstra', 'fly-neon': 'modeNeon', 'fly-neon-blev': 'modeNeonBlev', 'fly-neon-d': 'modeNeonD', 'fly-jump': 'modeJump', custom: 'modeCustom' };
   const description = mode => OrbitI18n.t(descriptions[mode] ?? 'modeTest');
 
   function normalize(value) {
