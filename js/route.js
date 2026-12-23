@@ -54,6 +54,7 @@ const OrbitRoute = (() => {
       if (!preview && settings.mode === 'fly-jump') return OrbitJump.create(features,duration,seed,settings);
       if (!preview && settings.mode === 'custom' && !tuning) return OrbitCustomRoute.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-astra') return OrbitAstraRoute.create(features, duration, seed, settings);
+      if (!preview && settings.mode === 'fly-astra-v2') return OrbitAstraV2Route.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-neon') return OrbitNeonRoute.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-neon-blev') return OrbitNeonBlevRoute.create(features, duration, seed, settings);
       if (!preview && settings.mode === 'fly-neon-d') return OrbitNeonDRoute.create(features, duration, seed, settings);

@@ -47,6 +47,7 @@ const OrbitFlight = (() => {
     let fractalMaterial;
     let astraMaterial;
     let neonMaterial;
+    let astraV2Material;
     const astraFrame = {};
     const neonFrame = {};
     let rideMaterial = tubeMaterial;
@@ -73,7 +74,8 @@ const OrbitFlight = (() => {
         route = next;
         patternAt = next.flyS ? OrbitFractals.sequence(next) : null;
       }
-      rideMaterial = next.neonAt ? (neonMaterial ??= OrbitNeonVisual.material())
+      rideMaterial = next.astraV2 ? (astraV2Material ??= OrbitAstraV2Visual.material())
+        : next.neonAt ? (neonMaterial ??= OrbitNeonVisual.material())
         : next.astra ? (astraMaterial ??= OrbitAstraVisual.material())
         : next.flyS ? (fractalMaterial ??= makeFractalMaterial()) : tubeMaterial;
       rideMaterial.uniforms.patternScale.value = next.custom?.patternScale ?? 1;
@@ -155,6 +157,9 @@ const OrbitFlight = (() => {
         rideMaterial.uniforms.motion.value = motion;
       }
       // The camera follows at a fixed distance even through the fastest sections.
+      // In v2 the ship rides each drum crest. Keep the chase camera on the
+      // underlying tube to avoid echoing the same impulse 13.6 units later.
+      if (route.astraV2) eyePose.radius = 10.65 - 1.46 * neon.pace;
       cameraAngle = mix(cameraAngle, angle, follow(10));
       const impulse = route.director?.sample(time, eventFrame)?.camera;
       let lift = cameraMotion * (.20 * softBeat + .21 * softEnergy * Math.sin(distance * .035));
@@ -166,10 +171,16 @@ const OrbitFlight = (() => {
       target.copy(leadPose.center).addScaledVector(radial, route.preview ? 1.4 : 1.9);
       camera.up.copy(WORLD_UP).lerp(eyePose.up, Math.min(1, (astra ? .44 : neon ? .20 : .24) * cameraMotion)).normalize();
       cameraHeading.setFromRotationMatrix(basis.lookAt(camera.position, target, camera.up));
-      camera.quaternion.slerp(cameraHeading, follow(route.custom?.cameraFollow ?? 15));
+      camera.quaternion.slerp(cameraHeading, follow(route.astraV2 ? 11 : route.custom?.cameraFollow ?? 15));
       const desiredShift = route.preview ? width * (width < 680 ? .085 : .195) : 0;
       let desiredFov = route.preview ? 65 : 65 + motion * (softEnergy * 3.6 + softBeat * .9);
       if (astra) desiredFov = 63 + motion * 8 * (astra.speed - 23) / 90;
+      else if (route.astraV2) {
+        desiredFov = 68 + motion * 9 * neon.pace;
+        // Preserve enough horizontal field for a full orbit on portrait screens.
+        const scale = Math.max(1, .89 * height / width);
+        desiredFov = Math.atan(Math.tan(desiredFov * Math.PI / 360) * scale) * 360 / Math.PI;
+      }
       else if (neon) desiredFov = 66 + motion * 7 * (neon.speed - 23) / 90;
       if (impulse) desiredFov += motion * 5.2 * impulse;
       if (route.custom) {
